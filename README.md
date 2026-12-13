@@ -150,4 +150,4 @@ Files:
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Privacy: [PRIVACY.md](PRIVACY.md).
