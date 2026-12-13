@@ -98,3 +98,11 @@ test('extension ID from the manifest key', async () => {
   const id = extensionIdFromKey(publicKey.export({ type: 'spki', format: 'der' }).toString('base64'));
   assert.match(id, /^[a-p]{32}$/);
 });
+
+test('keys and local config are not tracked by git', async () => {
+  const { execFileSync } = await import('node:child_process');
+  let files;
+  try { files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n'); } catch { return; }
+  const bad = files.filter((f) => /(^|\/)\.private\/|\.pem$|^deploy\.config\.json$|^manifest\.json$|^lib\/deploy-config\.js$/.test(f));
+  assert.deepEqual(bad, []);
+});

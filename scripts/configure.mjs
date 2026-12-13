@@ -4,6 +4,7 @@
 //   lib/deploy-config.js   the default sheet ID
 // With --install-skill it also installs the add-discount skill to ~/.claude/skills/,
 // filled in with your sheet ID and name.
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -30,6 +31,11 @@ writeFileSync(join(root, 'lib', 'deploy-config.js'),
   + `export const DEFAULT_SHEET_ID = ${JSON.stringify(cfg.sheetId || '')};\n`);
 
 console.log('Wrote manifest.json and lib/deploy-config.js.');
+
+// Turn on the hook that stops keys and local config from being committed.
+try {
+  execFileSync('git', ['config', 'core.hooksPath', '.githooks'], { cwd: root, stdio: 'ignore' });
+} catch { warn.push('Not a git checkout, so the pre-commit key guard is off.'); }
 if (cfg.key) console.log(`Extension ID: ${extensionIdFromKey(cfg.key)}`);
 
 if (process.argv.includes('--install-skill')) {

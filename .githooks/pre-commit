@@ -1,0 +1,12 @@
+#!/bin/sh
+# Blocks commits of the signing key and your local config, even with `git add -f`.
+# Turned on by `npm run configure` (git config core.hooksPath .githooks).
+blocked=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.private/|(^|/)[^/]*\.pem$|^deploy\.config\.json$|^manifest\.json$|^lib/deploy-config\.js$' || true)
+keys=$(git diff --cached -U0 --diff-filter=ACMR | grep -lE '^\+.*-----BEGIN [A-Z ]*PRIVATE KEY-----' || true)
+if [ -n "$blocked" ] || [ -n "$keys" ]; then
+  echo "pre-commit: refusing to commit keys or local config:" >&2
+  [ -n "$blocked" ] && echo "$blocked" | sed 's/^/  /' >&2
+  [ -n "$keys" ] && echo "  (a staged change contains a private key)" >&2
+  echo "Unstage them with: git restore --staged <file>" >&2
+  exit 1
+fi
