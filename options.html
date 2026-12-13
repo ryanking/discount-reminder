@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Discount Reminder settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="options">
+    <h1>Discount Reminder</h1>
+
+    <section>
+      <h2>Connection</h2>
+      <p class="small muted">The extension reads the shared Google Sheet with the Google account this Chrome profile is signed in to. That account needs access to the sheet.</p>
+      <div class="bar">
+        <button id="signin" class="primary">Sign in and refresh</button>
+        <button id="signout">Sign out</button>
+        <span id="conn-status" class="small muted"></span>
+      </div>
+      <label for="person">This browser is for</label>
+      <input id="person" list="people" placeholder="Your first name, or blank for everyone" spellcheck="false">
+      <datalist id="people"></datalist>
+      <p class="small muted">Shows rows whose <b>for</b> column is <b>shared</b>, blank or this name. Leave it blank to see every row. This only filters what the extension shows; anyone with access can still open the sheet.</p>
+      <label for="sheetId">Sheet ID</label>
+      <input id="sheetId" spellcheck="false" placeholder="From the sheet's URL: docs.google.com/spreadsheets/d/<ID>/edit">
+      <p class="small"><a id="sheet-link" target="_blank" rel="noopener">Open the sheet</a>
+        · <button id="create-sheet" type="button">Create a new sheet</button>
+        <span id="create-status" class="small muted"></span></p>
+    </section>
+
+    <section>
+      <h2>Add a discount</h2>
+      <p class="small muted">Adds a row to the sheet. You can also type straight into the sheet or ask Claude to add one.</p>
+      <form id="add">
+        <div class="grid2">
+          <div><label for="f-source">Membership / source</label><input id="f-source" list="sources" required></div>
+          <div><label for="f-brand">Brand</label><input id="f-brand" required></div>
+          <div><label for="f-domains">Website(s), comma-separated</label><input id="f-domains" placeholder="example.com"></div>
+          <div><label for="f-kind">Kind</label>
+            <select id="f-kind">
+              <option value="code">code</option><option value="link">link</option>
+              <option value="login">login</option><option value="card">card</option>
+              <option value="request">request</option>
+            </select></div>
+          <div><label for="f-code">Code</label><input id="f-code" spellcheck="false"></div>
+          <div><label for="f-discount">Discount</label><input id="f-discount" placeholder="15% off"></div>
+          <div><label for="f-url">Link</label><input id="f-url" type="url" placeholder="https://"></div>
+          <div><label for="f-expires">Expires</label><input id="f-expires" type="date"></div>
+          <div><label for="f-for">For</label>
+            <input id="f-for" list="people-for" value="shared" spellcheck="false"><datalist id="people-for"></datalist></div>
+        </div>
+        <label for="f-howTo">How to use</label><input id="f-howTo" placeholder="Promo code at checkout">
+        <label for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea>
+        <datalist id="sources"></datalist>
+        <p><button class="primary" type="submit">Add to sheet</button> <span id="add-status" class="small muted"></span></p>
+      </form>
+    </section>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

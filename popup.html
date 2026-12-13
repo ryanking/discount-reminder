@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Discount Reminder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="bar">
+      <h1 class="grow">Discounts</h1>
+      <button id="refresh" title="Reload from the sheet">Refresh</button>
+      <button id="open-sheet" title="Open the Google Sheet">Sheet</button>
+      <button id="open-options" title="Settings">⚙</button>
+    </div>
+    <div id="notices"></div>
+
+    <h2 id="here-heading">On this site</h2>
+    <div id="here"></div>
+
+    <h2>All discounts</h2>
+    <input id="search" type="search" placeholder="Search brand, site or membership" autocomplete="off">
+    <div id="all"></div>
+
+    <p class="small muted" id="footer"></p>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

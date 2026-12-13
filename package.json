@@ -1,0 +1,16 @@
+{
+  "name": "discount-reminder",
+  "version": "0.1.0",
+  "description": "Chrome extension that lights up on sites where you have a membership discount, backed by a Google Sheet that you and your agents keep up to date.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "configure": "node scripts/configure.mjs",
+    "install-skill": "node scripts/configure.mjs --install-skill",
+    "keygen": "node scripts/keygen.mjs",
+    "test": "node --test test/",
+    "validate": "node scripts/validate.mjs"
+  }
+}
